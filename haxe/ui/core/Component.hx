@@ -42,6 +42,11 @@ class Component extends ComponentImpl
     #end
     implements IValidating {
 
+	/**
+	 * If false then we DIE
+	 */
+	public var exists:Bool = false;
+
     /**
      * Creates a new, default, HaxeUI `Component`.
      */
