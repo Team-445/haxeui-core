@@ -571,7 +571,7 @@ private class Events extends haxe.ui.events.Events  {
     private function onThumbMouseDown(e:MouseEvent) {
         e.cancel();
         _slider.focus = true;
-        startDrag(cast(e.target, Button), e.localX * Toolkit.scaleX, e.localY * Toolkit.scaleX);
+        startDrag(cast(e.target, Button), .0, .0);
     }
 
     private function startDrag(thumb:Button, offsetX:Float, offsetY:Float) {
@@ -595,8 +595,8 @@ private class Events extends haxe.ui.events.Events  {
         e.screenX *= Toolkit.scaleX;
         e.screenY *= Toolkit.scaleY;
         var coord:Point = new Point();
-        coord.x = (e.screenX - _slider.screenLeft - _offset.x) - (_slider.paddingLeft * Toolkit.scaleX) +  (_activeThumb.actualComponentWidth / 2);
-        coord.y = (e.screenY - _slider.screenTop - _offset.y) - (_slider.paddingTop * Toolkit.scaleX) +  (_activeThumb.actualComponentHeight / 2);
+        coord.x = (e.screenX - _slider.screenLeft - _offset.x) - ((_slider.paddingLeft + e.localX) * Toolkit.scaleX) +  (_activeThumb.actualComponentWidth / 2);
+        coord.y = (e.screenY - _slider.screenTop - _offset.y) - ((_slider.paddingTop + e.localY) * Toolkit.scaleX) +  (_activeThumb.actualComponentHeight / 2);
         var pos:Float = _slider.posFromCoord(coord);
 
         var builder:SliderBuilder = cast(_slider._compositeBuilder, SliderBuilder);
