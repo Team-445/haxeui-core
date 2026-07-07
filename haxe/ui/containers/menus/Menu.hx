@@ -233,11 +233,11 @@ class MenuEvents extends haxe.ui.events.Events {
         if (subMenus.get(item) != null) {
             _menu.currentItem = item;
             lastEventSubMenu = event;
-            _timer = new Timer(TIME_MOUSE_OPENS_MS, function() { 
-                showSubMenu(cast(subMenus.get(item), Menu), item);
-                _timer.stop();
-                _timer = null;
-            });
+			showSubMenu(cast(subMenus.get(item), Menu), item);
+            //_timer = new Timer(TIME_MOUSE_OPENS_MS, function() { 
+            //    _timer.stop();
+            //    _timer = null;
+            //});
         } else {
             if (currentSubMenu != null) {
                 if (!isMouseAimingForSubMenu(event)) {
