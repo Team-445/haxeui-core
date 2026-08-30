@@ -83,6 +83,8 @@ class CheckBoxValue extends InteractiveComponent {
 
     private var _down:Bool = true;
     private function onActionStart(event:ActionEvent) {
+		if (!allowFocus)
+			return;
         switch (event.action) {
             case ActionType.PRESS | ActionType.CONFIRM:
                 _down = true;

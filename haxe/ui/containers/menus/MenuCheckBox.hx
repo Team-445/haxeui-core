@@ -75,7 +75,7 @@ private class Builder extends CompositeBuilder {
 
     public function new(component:Component) {
         super(component);
-        component.registerEvent(MouseEvent.CLICK, onClick);
+        //component.registerEvent(MouseEvent.CLICK, onClick);
     }
 
     public override function create() {
@@ -95,10 +95,11 @@ private class Builder extends CompositeBuilder {
         _component.dispatch(event);
     }
 
-    private function onClick(event:MouseEvent) {
-        if (_checkbox.hitTest(event.screenX, event.screenY)) {
-            return;
-        }
-        _checkbox.selected = !_checkbox.selected;
-    }
+	// i dont know why it checks twice
+    //private function onClick(event:MouseEvent) {
+    //    if (_checkbox.hitTest(event.screenX, event.screenY)) {
+    //        return;
+    //    }
+    //    _checkbox.selected = !_checkbox.selected;
+    //}
 }
