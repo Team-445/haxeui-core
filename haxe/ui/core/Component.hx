@@ -27,6 +27,10 @@ import haxe.ui.validation.IValidating;
 import haxe.ui.validation.InvalidationFlags;
 import haxe.ui.validation.ValidationManager;
 
+#if good_engine
+import good.ui.GoodScreen;
+#end
+
 #if (haxe_ver >= 4.2)
 import Std.isOfType;
 #else
@@ -912,12 +916,12 @@ class Component extends ComponentImpl
       *Note*: `left` and `top` must be stage (screen) co-ords
      **/
      @:dox(group = "Size related properties and methods")
-    public override function hitTest(left:Null<Float>, top:Null<Float>, allowZeroSized:Bool = false):Bool { // co-ords must be stage
+    public override function hitTest(left:Null<Float>, top:Null<Float>, allowZeroSized:Bool = false, worldSpace:Bool = true):Bool { // co-ords must be stage
         if (hidden) {
             return false;
         }
 
-        return super.hitTest(left, top, allowZeroSized);
+        return super.hitTest(left, top, allowZeroSized, worldSpace);
     }
 
      /**
@@ -933,9 +937,17 @@ class Component extends ComponentImpl
      */
     public function findComponentsUnderPoint<T:Component>(screenX:Float, screenY:Float, type:Class<T> = null):Array<Component> {
         var c:Array<Component> = [];
-        if (hitTest(screenX, screenY, false)) {
+		var worldX:Float = screenX;
+		var worldY:Float = screenY;
+
+		#if good_engine
+		GoodScreen.instance.screen.getComponentPointerPosition(this, GoodScreen.instance.screen.point.set(screenX, screenY));
+		worldX = GoodScreen.instance.screen.point.x;
+		worldY = GoodScreen.instance.screen.point.y;
+		#end
+        if (hitTest(worldX, worldY, false)) {
             for (child in childComponents) {
-                if (child.hitTest(screenX, screenY, false)) {
+                if (child.hitTest(worldX, worldY, false)) {
                     var match = true;
                     if (type != null && isOfType(child, type) == false) {
                         match = false;
@@ -960,12 +972,25 @@ class Component extends ComponentImpl
      */ 
     public function hasComponentUnderPoint<T:Component>(screenX:Float, screenY:Float, type:Class<T> = null):Bool {
         var b = false;
-        if (hitTest(screenX, screenY, false)) {
+		var worldX:Float = screenX;
+		var worldY:Float = screenY;
+
+		#if good_engine
+		GoodScreen.instance.screen.getComponentPointerPosition(this, GoodScreen.instance.screen.point.set(screenX, screenY));
+		worldX = GoodScreen.instance.screen.point.x;
+		worldY = GoodScreen.instance.screen.point.y;
+		#end
+        if (hitTest(worldX, worldY, false)) {
             if (type == null) {
                 return true;
             }
             for (child in childComponents) {
-                if (child.hitTest(screenX, screenY, false)) {
+				#if good_engine
+				GoodScreen.instance.screen.getComponentPointerPosition(child, GoodScreen.instance.screen.point.set(screenX, screenY));
+				worldX = GoodScreen.instance.screen.point.x;
+				worldY = GoodScreen.instance.screen.point.y;
+				#end
+                if (child.hitTest(worldX, worldY, false)) {
                     var match = true;
                     if (type != null && isOfType(child, type) == false) {
                         match = false;

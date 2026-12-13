@@ -628,7 +628,7 @@ private class SelectedBehaviour extends DataBehaviour {
             button.addClass(":down", true, true);
         }
         var events = cast(button._internalEvents, ButtonEvents);
-        if (button.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
+        if (button.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY, false, false)) {
             button.addClass(":hover", true, events.recursiveStyling);
         } else {
             button.removeClass(":hover", true, events.recursiveStyling);
@@ -755,7 +755,7 @@ class ButtonEvents extends haxe.ui.events.Events {
         }
 
         _button.removeClass(":down", true, recursiveStyling);
-        var over = _button.hitTest(event.screenX, event.screenY);
+        var over = _button.hitTest(event.screenX, event.screenY, false, false);
         if (event.touchEvent == false && over == true) {
             _button.addClass(":hover", true, recursiveStyling);
         } else if (over == false) {
@@ -769,7 +769,7 @@ class ButtonEvents extends haxe.ui.events.Events {
     }
 
     private function onMove(event:UIEvent) {
-        var over = _button.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY);
+        var over = _button.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY, false, false);
         if (over == true) {
             _button.addClass(":hover", true, recursiveStyling);
         } else if (over == false) {
@@ -789,7 +789,7 @@ class ButtonEvents extends haxe.ui.events.Events {
         if (_button.selected == false) {
             _button.removeClass(":down", true, recursiveStyling);
         }
-        if (_button.hitTest(event.screenX, event.screenY)) {
+        if (_button.hitTest(event.screenX, event.screenY, false, false)) {
             _button.addClass(":hover", true, recursiveStyling);
         }
     }

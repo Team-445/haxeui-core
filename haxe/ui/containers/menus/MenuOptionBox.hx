@@ -125,7 +125,7 @@ private class Builder extends CompositeBuilder {
     }
 
     private function onClick(event:MouseEvent) {
-        if (_optionbox.hitTest(event.screenX, event.screenY)) {
+        if (_optionbox.hitTest(event.screenX, event.screenY, false, false)) {
             return;
         }
         _optionbox.selected = !_optionbox.selected;

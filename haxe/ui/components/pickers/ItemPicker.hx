@@ -433,10 +433,10 @@ class ItemPickerBuilder extends CompositeBuilder {
     }
 
     private function onScreenMouseDown(event:MouseEvent) {
-        if (triggerTarget.hitTest(event.screenX, event.screenY)) {
+        if (triggerTarget.hitTest(event.screenX, event.screenY, false, false)) {
             return;
         }
-        if (panelContainer.hitTest(event.screenX, event.screenY)) {
+        if (panelContainer.hitTest(event.screenX, event.screenY, false, false)) {
             return;
         }
         hidePanel();

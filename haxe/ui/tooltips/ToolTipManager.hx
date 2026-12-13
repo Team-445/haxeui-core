@@ -159,7 +159,7 @@ class ToolTipManager {
 
     private function onTargetMouseOut(event:MouseEvent) {
         if (_currentComponent != null && _currentComponent.style != null && _currentComponent.style.pointerEvents != null && _currentComponent.style.pointerEvents != "none") {
-            if (event.target.hitTest(event.screenX, event.screenY)) {
+            if (event.target.hitTest(event.screenX, event.screenY, false, false)) {
                 return;
             }
         }

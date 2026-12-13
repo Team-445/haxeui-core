@@ -96,7 +96,7 @@ private class Builder extends CompositeBuilder {
     }
 
     private function onClick(event:MouseEvent) {
-        if (_checkbox.hitTest(event.screenX, event.screenY)) {
+        if (_checkbox.hitTest(event.screenX, event.screenY, false, false)) {
             return;
         }
         _checkbox.selected = !_checkbox.selected;

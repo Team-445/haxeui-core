@@ -225,7 +225,7 @@ private class Events extends haxe.ui.events.Events {
                 }
             }
 
-            if (!force && _currentMenu.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
+            if (!force && _currentMenu.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY, false, false)) {
                 var beforeCloseEvent = new UIEvent(UIEvent.BEFORE_CLOSE);
                 beforeCloseEvent.relatedComponent = _currentMenu.findComponentsUnderPoint(Screen.instance.currentMouseX, Screen.instance.currentMouseY, MenuItem)[0];
                 _currentMenu.dispatch(beforeCloseEvent);
@@ -233,7 +233,7 @@ private class Events extends haxe.ui.events.Events {
                     return;
                 }
             }
-            if (!force && _currentMenu.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
+            if (!force && _currentMenu.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY, false, false)) {
                 var beforeCloseEvent = new UIEvent(UIEvent.BEFORE_CLOSE);
                 beforeCloseEvent.relatedComponent = _currentMenu.findComponentsUnderPoint(Screen.instance.currentMouseX, Screen.instance.currentMouseY, MenuItem)[0];
                 _menubar.dispatch(beforeCloseEvent);

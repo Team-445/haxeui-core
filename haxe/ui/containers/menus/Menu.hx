@@ -425,16 +425,16 @@ class MenuEvents extends haxe.ui.events.Events {
     
     private function onScreenMouseDown(event:MouseEvent) {
         var close:Bool = true;
-        if (_menu.hitTest(event.screenX, event.screenY)) {
+        if (_menu.hitTest(event.screenX, event.screenY, false, false)) {
             close = false;
-        } else if (button != null && button.hitTest(event.screenX, event.screenY)) {
+        } else if (button != null && button.hitTest(event.screenX, event.screenY, false, false)) {
             close = false;
         } else {
             var ref = _menu;
             var refEvents:MenuEvents = cast(ref._internalEvents, MenuEvents);
             var refSubMenu = refEvents.currentSubMenu;
             while (refSubMenu != null) {
-                if (refSubMenu.hitTest(event.screenX, event.screenY)) {
+                if (refSubMenu.hitTest(event.screenX, event.screenY, false, false)) {
                     close = false;
                     break;
                 }

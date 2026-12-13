@@ -30,17 +30,23 @@ import haxe.ui.util.Variant;
 import haxe.ui.validation.InvalidationFlags;
 import haxe.ui.validation.ValidationManager;
 
+#if good_engine
+import good.ui.GoodScreen;
+#end
+
 @:build(haxe.ui.macros.Macros.buildBehaviours())
 @:autoBuild(haxe.ui.macros.Macros.buildBehaviours())
 @:build(haxe.ui.macros.Macros.build())
 @:autoBuild(haxe.ui.macros.Macros.build())
 class ComponentBase extends ComponentSurface implements IClonable<ComponentBase> implements IEventDispatcher<UIEvent> implements IComponentContainer {
+    private var asComponent:Component;
     /**
      * Creates a new `ComponentContainer`.
      */
      public function new() {
         super();
-        behaviours = new Behaviours(cast(this, Component));
+        asComponent = cast(this, Component);
+        behaviours = new Behaviours(asComponent);
     }
 
     //***********************************************************************************************************
@@ -492,12 +498,12 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
         }
         // is it valid to assume it must have :hover?
         var hasHover = cast(this, Component).hasClass(":hover"); // TODO: might want to move "hasClass" et al to this class to avoid cast
-        if (!hasHover && hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
+        if (!hasHover && hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY, false, false)) {
             var mouseEvent = new MouseEvent(MouseEvent.MOUSE_OVER);
             mouseEvent.screenX = Screen.instance.currentMouseX;
             mouseEvent.screenY = Screen.instance.currentMouseY;
             dispatch(mouseEvent);
-        } else if (hasHover && !hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
+        } else if (hasHover && !hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY, false, false)) {
             var mouseEvent = new MouseEvent(MouseEvent.MOUSE_OUT);
             mouseEvent.screenX = Screen.instance.currentMouseX;
             mouseEvent.screenY = Screen.instance.currentMouseY;
@@ -592,7 +598,7 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
             _interactivityDisabled = false;
             if (updateStyle == true) {
                 cast(this, Component).removeClass(":disabled");
-                if (this.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
+                if (this.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY, false, false)) {
                     cast(this, Component).addClass(":hover");
                 }
             }
@@ -1059,7 +1065,7 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
       *Note*: `left` and `top` must be stage (screen) co-ords
      **/
      @:dox(group = "Size related properties and methods")
-     public function hitTest(left:Null<Float>, top:Null<Float>, allowZeroSized:Bool = false):Bool { // co-ords must be stage
+     public function hitTest(left:Null<Float>, top:Null<Float>, allowZeroSized:Bool = false, worldSpace:Bool = true):Bool { // co-ords must be stage
          if (left == null || top == null) {
             return false;
          }
@@ -1067,6 +1073,16 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
          if (hasScreen == false) {
              return false;
          }
+
+		 if (!worldSpace) {
+			#if good_engine
+			GoodScreen.instance.screen.getComponentPointerPosition(asComponent, GoodScreen.instance.screen.point.set(left, top));
+			if (left != null)
+				left = GoodScreen.instance.screen.point.x;
+			if (top != null)
+				top = GoodScreen.instance.screen.point.y;
+			#end
+		 }
  
          left *= Toolkit.scale;
          top *= Toolkit.scale;

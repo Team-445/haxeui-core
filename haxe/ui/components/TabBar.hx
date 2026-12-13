@@ -396,7 +396,7 @@ private class Events extends haxe.ui.events.Events {
         var close = button.findComponent("tab-close-button", Image, false);
         var select:Bool = true;
         if (close != null) {
-            select = !close.hitTest(event.screenX, event.screenY);
+            select = !close.hitTest(event.screenX, event.screenY, false, false);
         }
         if (select == true) {
             _tabbar.selectedIndex = builder._container.getComponentIndex(button);

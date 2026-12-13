@@ -68,7 +68,7 @@ class SplitterEvents extends haxe.ui.events.Events {
 
     private function onScreenMouseUp(event:MouseEvent) {
         _currentGripper.removeClass(":down");
-        if (_currentGripper.hitTest(event.screenX, event.screenY)) {
+        if (_currentGripper.hitTest(event.screenX, event.screenY, false, false)) {
             _currentGripper.addClass(":hover");
         }
         _currentGripper = null;

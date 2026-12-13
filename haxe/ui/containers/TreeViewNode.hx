@@ -339,7 +339,7 @@ private class TreeViewNodeBuilder extends CompositeBuilder {
     }
 
     private function onContainerClick(event:MouseEvent) {
-        if (_expandCollapseIcon.hitTest(event.screenX, event.screenY)) {
+        if (_expandCollapseIcon.hitTest(event.screenX, event.screenY, false, false)) {
             return;
         }
 

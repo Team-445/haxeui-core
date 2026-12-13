@@ -1015,7 +1015,7 @@ class DropDownEvents extends ButtonEvents {
         if (_wrapper == null) {
             return;
         }
-        if (_wrapper.hitTest(event.screenX, event.screenY) == true) {
+        if (_wrapper.hitTest(event.screenX, event.screenY, false, false) == true) {
             return;
         }
         var componentOffset = _dropdown.getComponentOffset();
