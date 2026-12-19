@@ -35,12 +35,14 @@ import haxe.ui.validation.ValidationManager;
 @:build(haxe.ui.macros.Macros.build())
 @:autoBuild(haxe.ui.macros.Macros.build())
 class ComponentBase extends ComponentSurface implements IClonable<ComponentBase> implements IEventDispatcher<UIEvent> implements IComponentContainer {
+    private var asComponent:Component;
     /**
      * Creates a new `ComponentContainer`.
      */
      public function new() {
         super();
-        behaviours = new Behaviours(cast(this, Component));
+        asComponent = cast(this, Component);
+        behaviours = new Behaviours(asComponent);
     }
 
     //***********************************************************************************************************
