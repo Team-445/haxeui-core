@@ -436,7 +436,9 @@ private class Events extends haxe.ui.events.Events {
             _textfield.getTextInput().data.onChangedCallback = function() {
                 if (_textfield.hasClass(":empty") == false) {
                     _textfield.text = _textfield.getTextInput().text;
-                    _textfield.dispatch(new UIEvent(UIEvent.CHANGE));
+                    final event = new UIEvent(UIEvent.CHANGE);
+                    event.value = _textfield.text;
+                    _textfield.dispatch(event);
                 }
             };
         }
